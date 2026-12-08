@@ -10,11 +10,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy API files
-COPY api/ ./api/
+# Copy backend application and models
+COPY backend/ ./backend/
 COPY models/ ./models/
 
-WORKDIR /app/api
+WORKDIR /app/backend
 
 ENV MODELS_DIR=/app/models
 ENV PORT=5000
